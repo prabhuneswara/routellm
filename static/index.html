@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>RouteLLM Atlas</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 30L18 8H26L11 30ZM19 30L34 8H40L27 30Z' fill='%232444ed'/%3E%3C/svg%3E">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a class="brand" href="#overview" data-go="overview">
+
+            <svg class="brand-logo" viewBox="0 0 48 36">
+                <path d="M3 30L21 7H29L11 30Z
+                         M19 30L37 7H45L27 30Z"
+                      fill="currentColor"/>
+            </svg>
+
+            <span>
+                <strong>RouteLLM</strong> Atlas
+            </span>
+
+        </a>
+
+        <div class="brand-divider"></div>
+
+        <span class="brand-tagline">
+            Intelligence, intelligently routed.
+        </span>
+
+        <nav class="navigation">
+
+            <button class="nav-item active"
+                    data-page="overview">
+                Overview
+            </button>
+
+            <button class="nav-item"
+                    data-page="playground">
+                Playground
+            </button>
+
+            <button class="nav-item"
+                    data-page="architecture">
+                Network
+            </button>
+
+            <button class="nav-item"
+                    data-page="chaos">
+                Chaos Lab
+            </button>
+
+            <button class="nav-item"
+                    data-page="insights">
+                Analytics
+            </button>
+
+        </nav>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <span id="system-status">Connecting...</span>
+        </div>
+
+    </header>
+
+
+    <main class="workspace">
+
+
+        <!-- =========================
+             OVERVIEW PAGE
+        ========================== -->
+
+        <section class="page active" id="overview">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        <span class="accent-line"></span>
+                        INTELLIGENT INFRASTRUCTURE
+                    </div>
+
+                    <h1>
+                        One gateway.<br>
+                        Infinite possibilities.
+                    </h1>
+
+                    <p class="hero-description">
+                        Reliable AI access through intelligent
+                        routing, automatic failover and
+                        traffic control.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <button class="primary-btn"
+                                data-go="playground">
+                            Explore Playground
+                            <span>→</span>
+                        </button>
+
+                        <button class="secondary-btn"
+                                data-go="architecture">
+                            View Network
+                        </button>
+
+                    </div>
+
+                    <div class="hero-note">
+                        BUILT FOR RELIABILITY.
+                        DESIGNED FOR DEVELOPERS.
+                    </div>
+
+                </div>
+
+
+                <!-- Overview network illustration -->
+
+                <div class="hero-canvas">
+
+                    <div class="canvas-heading">
+                        <span>System topology</span>
+                        <span class="technical-label">
+                            FIG. 01
+                        </span>
+                    </div>
+
+                    <svg class="hero-network"
+                         viewBox="0 0 600 380">
+
+                        <g class="network-connections"
+                           fill="none"
+                           stroke-width="1.5">
+
+                            <path d="M300 65 V105"/>
+
+                            <path d="M300 160 V200"/>
+
+                            <path d="M300 255 V275
+                                     Q300 290 285 290
+                                     H110 Q90 290 90 310
+                                     V325"/>
+
+                            <path d="M300 255 V325"/>
+
+                            <path d="M300 255 V275
+                                     Q300 290 315 290
+                                     H490 Q510 290 510 310
+                                     V325"/>
+
+                        </g>
+
+                        <g class="network-box">
+
+                            <rect x="180" y="10"
+                                  width="240" height="55"
+                                  rx="10"/>
+
+                            <text x="300" y="43">
+                                Incoming request
+                            </text>
+
+                            <rect x="180" y="105"
+                                  width="240" height="55"
+                                  rx="10"/>
+
+                            <text x="300" y="138">
+                                Redis checkpoint
+                            </text>
+
+                        </g>
+
+                        <g class="network-router">
+
+                            <rect x="170" y="200"
+                                  width="260" height="55"
+                                  rx="10"/>
+
+                            <text x="300" y="233">
+                                Routing engine
+                            </text>
+
+                        </g>
+
+                        <g class="network-box">
+
+                            <rect x="5" y="325"
+                                  width="170" height="48"
+                                  rx="8"/>
+
+                            <text x="90" y="345">
+                                Gemini
+                            </text>
+
+                            <text class="svg-small"
+                                  x="90" y="361">
+                                Primary
+                            </text>
+
+                            <rect x="215" y="325"
+                                  width="170" height="48"
+                                  rx="8"/>
+
+                            <text x="300" y="345">
+                                Groq
+                            </text>
+
+                            <text class="svg-small"
+                                  x="300" y="361">
+                                Fallback 1
+                            </text>
+
+                            <rect x="425" y="325"
+                                  width="170" height="48"
+                                  rx="8"/>
+
+                            <text x="510" y="345">
+                                OpenRouter
+                            </text>
+
+                            <text class="svg-small"
+                                  x="510" y="361">
+                                Fallback 2
+                            </text>
+
+                        </g>
+
+
+                        <!-- Corrected request animation:
+                             Gemini -> Groq -> OpenRouter -->
+
+                        <circle r="4" class="request-packet">
+
+                            <animateMotion
+                                dur="10s"
+                                repeatCount="indefinite"
+                                path="
+                                    M300 65
+                                    V275
+                                    Q300 290 285 290
+                                    H110
+                                    Q90 290 90 310
+                                    V325
+
+                                    V310
+                                    Q90 290 110 290
+                                    H285
+                                    Q300 290 300 275
+                                    V255
+
+                                    V325
+                                    V255
+
+                                    V275
+                                    Q300 290 315 290
+                                    H490
+                                    Q510 290 510 310
+                                    V325
+                                "/>
+
+                        </circle>
+
+                    </svg>
+
+                    <div class="canvas-footer">
+                        Architecture illustration
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Overview metrics -->
+
+            <div class="overview-metrics">
+
+                <div class="overview-metric">
+
+                    <span class="technical-label">
+                        CONFIGURED PROVIDERS
+                    </span>
+
+                    <strong>03</strong>
+
+                    <p>Gemini · Groq · OpenRouter</p>
+
+                </div>
+
+                <div class="overview-metric">
+
+                    <span class="technical-label">
+                        VERIFIED FALLBACK TEST
+                    </span>
+
+                    <strong>4.48<small>s</small></strong>
+
+                    <p>Previous backend test result</p>
+
+                </div>
+
+                <div class="overview-metric">
+
+                    <span class="technical-label">
+                        API CONFIGURATION
+                    </span>
+
+                    <strong>Free</strong>
+
+                    <p>Free-tier provider setup</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Features -->
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    THE INFRASTRUCTURE
+                </span>
+
+                <h2>Reliability by design.</h2>
+
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature">
+
+                    <span class="feature-number">01</span>
+
+                    <h3>Intelligent routing</h3>
+
+                    <p>
+                        Access multiple AI providers through
+                        one unified gateway.
+                    </p>
+
+                </article>
+
+                <article class="feature">
+
+                    <span class="feature-number">02</span>
+
+                    <h3>Automatic recovery</h3>
+
+                    <p>
+                        Recover from provider failures using
+                        fallback routing and circuit breakers.
+                    </p>
+
+                </article>
+
+                <article class="feature">
+
+                    <span class="feature-number">03</span>
+
+                    <h3>Controlled traffic</h3>
+
+                    <p>
+                        Protect infrastructure with Redis-based
+                        token bucket rate limiting.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             PLAYGROUND PAGE
+        ========================== -->
+
+        <section class="page" id="playground">
+
+            <div class="playground-layout">
+
+                <div class="studio-column">
+
+                    <div class="page-heading">
+
+                        <span class="eyebrow">
+                            [ 02 / REQUEST STUDIO ]
+                        </span>
+
+                        <h1>Follow your request.</h1>
+
+                        <p>
+                            Send a prompt and explore how it
+                            travels through the routing system.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Prompt panel -->
+
+                    <article class="panel prompt-panel">
+
+                        <div class="panel-heading">
+
+                            <h3>Prompt</h3>
+
+                            <span class="technical-label">
+                                AUTO ROUTING
+                            </span>
+
+                        </div>
+
+                        <textarea
+                            id="prompt"
+                            maxlength="10000"
+                            placeholder="Ask anything..."></textarea>
+
+                        <div class="prompt-footer">
+
+                            <div class="prompt-presets">
+
+                                <button class="preset"
+                                    data-prompt="Explain artificial intelligence in one sentence.">
+                                    General
+                                </button>
+
+                                <button class="preset"
+                                    data-prompt="Explain how a circuit breaker works.">
+                                    Reasoning
+                                </button>
+
+                                <button class="preset"
+                                    data-prompt="Write a Python function to reverse a string.">
+                                    Coding
+                                </button>
+
+                            </div>
+
+                            <button id="send-btn"
+                                    class="primary-btn">
+                                Run request →
+                            </button>
+
+                        </div>
+
+                        <div class="keyboard-hint">
+                            Ctrl + Enter to run
+                        </div>
+
+                    </article>
+
+
+                    <!-- Response panel -->
+
+                    <article class="panel response-panel">
+
+                        <div class="panel-heading">
+
+                            <h3>Response</h3>
+
+                            <button id="copy-response"
+                                    class="text-btn">
+                                Copy response
+                            </button>
+
+                        </div>
+
+                        <div id="response"
+                             class="response-content">
+                            Your AI response will appear here.
+                        </div>
+
+                        <div class="response-footer">
+
+                            <span class="technical-label">
+                                MODEL
+                            </span>
+
+                            <span id="actual-model">—</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Request metrics -->
+
+                    <div class="request-metrics">
+
+                        <div class="request-metric">
+
+                            <span class="technical-label">
+                                ROUTE
+                            </span>
+
+                            <strong id="provider">—</strong>
+
+                        </div>
+
+                        <div class="request-metric">
+
+                            <span class="technical-label">
+                                LATENCY
+                            </span>
+
+                            <strong id="latency">—</strong>
+
+                        </div>
+
+                        <div class="request-metric">
+
+                            <span class="technical-label">
+                                FALLBACK USED
+                            </span>
+
+                            <strong id="fallback">—</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Rate limit -->
+
+                    <article class="panel reservoir-panel">
+
+                        <div class="panel-heading">
+
+                            <h3>Traffic capacity</h3>
+
+                            <strong id="tokens">—</strong>
+
+                        </div>
+
+                        <div id="token-reservoir">
+
+                            <div class="token"></div>
+                            <div class="token"></div>
+                            <div class="token"></div>
+
+                        </div>
+
+                        <p class="muted">
+                            Available tokens at the last request.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- Request Journey -->
+
+                <div class="journey-column">
+
+                    <article class="panel routing-panel">
+
+                        <div class="panel-heading">
+
+                            <h3>Request Journey</h3>
+
+                            <span class="trace-label">
+                                <span></span>
+                                Route visualization
+                            </span>
+
+                        </div>
+
+                        <div class="routing-map">
+
+                            <button class="route-node"
+                                    id="node-request">
+
+                                <span class="node-icon">↗</span>
+
+                                <div>
+                                    <strong>Incoming request</strong>
+                                    <small>Client application</small>
+                                </div>
+
+                            </button>
+
+                            <div class="route-line"
+                                 id="line-1"></div>
+
+                            <button class="route-node"
+                                    id="node-redis">
+
+                                <span class="node-icon">▱</span>
+
+                                <div>
+                                    <strong>Traffic checkpoint</strong>
+                                    <small>Redis rate limiter</small>
+                                </div>
+
+                            </button>
+
+                            <div class="route-line"
+                                 id="line-2"></div>
+
+                            <button class="route-node router-node"
+                                    id="node-router">
+
+                                <span class="node-icon">⇄</span>
+
+                                <div>
+                                    <strong>Routing engine</strong>
+                                    <small>
+                                        Circuit breaker · Fallback logic
+                                    </small>
+                                </div>
+
+                            </button>
+
+
+                            <!-- Three provider branches -->
+
+                            <svg class="branch-lines"
+                                 viewBox="0 0 600 75"
+                                 preserveAspectRatio="none">
+
+                                <path id="gemini-line"
+                                      class="branch-path"
+                                      d="M300 0 V15
+                                         Q300 35 280 35
+                                         H120 Q100 35 100 55
+                                         V75"/>
+
+                                <path id="groq-line"
+                                      class="branch-path"
+                                      d="M300 0 V75"/>
+
+                                <path id="openrouter-line"
+                                      class="branch-path"
+                                      d="M300 0 V15
+                                         Q300 35 320 35
+                                         H480 Q500 35 500 55
+                                         V75"/>
+
+                            </svg>
+
+                            <div class="provider-nodes">
+
+                                <button class="route-node"
+                                        id="node-gemini">
+
+                                    <span class="node-icon">✦</span>
+
+                                    <strong>Gemini</strong>
+
+                                    <small>Primary</small>
+
+                                </button>
+
+                                <button class="route-node"
+                                        id="node-groq">
+
+                                    <span class="node-icon">ϟ</span>
+
+                                    <strong>Groq</strong>
+
+                                    <small>Fallback 1</small>
+
+                                </button>
+
+                                <button class="route-node"
+                                        id="node-openrouter">
+
+                                    <span class="node-icon">⇄</span>
+
+                                    <strong>OpenRouter</strong>
+
+                                    <small>Fallback 2</small>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div id="route-summary"
+                             class="route-summary">
+                            Awaiting request...
+                        </div>
+
+                        <div id="node-inspector"
+                             class="node-inspector">
+                            Select a node to inspect its role.
+                        </div>
+
+                    </article>
+
+
+                    <!-- Provider list -->
+
+                    <article class="panel providers-panel">
+
+                        <div class="panel-heading">
+
+                            <h3>Providers</h3>
+
+                            <span class="muted">
+                                3 configured
+                            </span>
+
+                        </div>
+
+                        <div class="provider-row">
+
+                            <span class="provider-symbol">✦</span>
+
+                            <div class="provider-info">
+                                <strong>Gemini</strong>
+                                <small>Primary provider</small>
+                            </div>
+
+                            <span class="provider-state"
+                                  id="status-gemini">
+                                Standby
+                            </span>
+
+                        </div>
+
+                        <div class="provider-row">
+
+                            <span class="provider-symbol">ϟ</span>
+
+                            <div class="provider-info">
+                                <strong>Groq</strong>
+                                <small>First fallback</small>
+                            </div>
+
+                            <span class="provider-state"
+                                  id="status-groq">
+                                Standby
+                            </span>
+
+                        </div>
+
+                        <div class="provider-row">
+
+                            <span class="provider-symbol">⇄</span>
+
+                            <div class="provider-info">
+                                <strong>OpenRouter</strong>
+                                <small>Second fallback</small>
+                            </div>
+
+                            <span class="provider-state"
+                                  id="status-openrouter">
+                                Standby
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Event log -->
+
+                    <article class="panel terminal-panel">
+
+                        <div class="panel-heading">
+
+                            <h3>Request events</h3>
+
+                            <span class="technical-label">
+                                EVENT LOG
+                            </span>
+
+                        </div>
+
+                        <div id="event-log"
+                             class="terminal-body">
+
+                            <p>Awaiting request...</p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             NETWORK PAGE
+        ========================== -->
+
+        <section class="page" id="architecture">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    [ 03 / SYSTEM TOPOLOGY ]
+                </span>
+
+                <h1>The network.</h1>
+
+                <p>
+                    Three providers. One intelligent
+                    routing infrastructure.
+                </p>
+
+            </div>
+
+            <div class="architecture-canvas">
+
+                <div class="architecture-node">
+                    <span>01 / CLIENT</span>
+                    <h3>Application</h3>
+                    <p>Incoming API request</p>
+                </div>
+
+                <div class="architecture-connector">↓</div>
+
+                <div class="architecture-node">
+                    <span>02 / GATEWAY</span>
+                    <h3>FastAPI</h3>
+                    <p>Unified API endpoint</p>
+                </div>
+
+                <div class="architecture-connector">↓</div>
+
+                <div class="architecture-node">
+                    <span>03 / TRAFFIC CONTROL</span>
+                    <h3>Redis</h3>
+                    <p>Token bucket rate limiter</p>
+                </div>
+
+                <div class="architecture-connector">↓</div>
+
+                <div class="architecture-node highlighted">
+                    <span>04 / INTELLIGENCE</span>
+                    <h3>LiteLLM + Circuit Breaker</h3>
+                    <p>Provider selection and failure recovery</p>
+                </div>
+
+                <div class="architecture-connector">↓</div>
+
+                <div class="architecture-providers">
+
+                    <div class="architecture-node">
+                        <span>PRIMARY</span>
+                        <h3>Gemini</h3>
+                        <p>Google AI</p>
+                    </div>
+
+                    <div class="architecture-node">
+                        <span>FALLBACK 01</span>
+                        <h3>Groq</h3>
+                        <p>Open-weight models</p>
+                    </div>
+
+                    <div class="architecture-node">
+                        <span>FALLBACK 02</span>
+                        <h3>OpenRouter</h3>
+                        <p>Free model routing</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+
+                <h2>Technology stack.</h2>
+
+            </div>
+
+            <div class="stack-grid">
+
+                <div class="stack-item">
+                    <strong>Python</strong>
+                    <span>Core language</span>
+                </div>
+
+                <div class="stack-item">
+                    <strong>FastAPI</strong>
+                    <span>API framework</span>
+                </div>
+
+                <div class="stack-item">
+                    <strong>LiteLLM</strong>
+                    <span>Provider abstraction</span>
+                </div>
+
+                <div class="stack-item">
+                    <strong>Redis</strong>
+                    <span>Traffic control</span>
+                </div>
+
+                <div class="stack-item">
+                    <strong>Docker</strong>
+                    <span>Application containerization</span>
+                </div>
+
+                <div class="stack-item">
+                    <strong>JavaScript</strong>
+                    <span>Interactive frontend</span>
+                </div>
+
+                <div class="stack-item">
+                    <strong>PostgreSQL</strong>
+                    <span>Persistent request analytics</span>
+                </div>
+
+                <div class="stack-item">
+                    <strong>SQLAlchemy</strong>
+                    <span>Database integration</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             CHAOS LAB
+        ========================== -->
+
+        <section class="page" id="chaos">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    [ 04 / RESILIENCE LAB ]
+                </span>
+
+                <h1>Designed to recover.</h1>
+
+                <p>
+                    Explore how the gateway responds to
+                    failures and unexpected traffic.
+                </p>
+
+            </div>
+
+            <div class="simulation-notice">
+
+                SIMULATION ENVIRONMENT
+
+                <p>
+                    These experiments demonstrate routing
+                    behavior without making real AI API calls.
+                </p>
+
+            </div>
+
+            <div class="experiment-list">
+
+                <article class="experiment">
+
+                    <span class="experiment-number">01</span>
+
+                    <div>
+                        <h3>Normal operation</h3>
+                        <p>Successful primary provider routing.</p>
+                    </div>
+
+                    <button class="experiment-card secondary-btn"
+                            data-scenario="normal">
+                        Run experiment →
+                    </button>
+
+                </article>
+
+                <article class="experiment">
+
+                    <span class="experiment-number">02</span>
+
+                    <div>
+                        <h3>Primary provider outage</h3>
+                        <p>Automatic recovery through Groq.</p>
+                    </div>
+
+                    <button class="experiment-card secondary-btn"
+                            data-scenario="failure">
+                        Run experiment →
+                    </button>
+
+                </article>
+
+                <article class="experiment">
+
+                    <span class="experiment-number">03</span>
+
+                    <div>
+                        <h3>Double provider failure</h3>
+                        <p>Recovery through OpenRouter.</p>
+                    </div>
+
+                    <button class="experiment-card secondary-btn"
+                            data-scenario="double">
+                        Run experiment →
+                    </button>
+
+                </article>
+
+                <article class="experiment">
+
+                    <span class="experiment-number">04</span>
+
+                    <div>
+                        <h3>Traffic overload</h3>
+                        <p>Redis rate limiter protection.</p>
+                    </div>
+
+                    <button class="experiment-card secondary-btn"
+                            data-scenario="limit">
+                        Run experiment →
+                    </button>
+
+                </article>
+
+            </div>
+
+            <article class="panel experiment-panel">
+
+                <div class="panel-heading">
+
+                    <h3>Experiment output</h3>
+
+                    <span class="technical-label">
+                        SIMULATED TRACE
+                    </span>
+
+                </div>
+
+                <div id="experiment-output"
+                     class="experiment-output">
+                    Select an experiment to begin.
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =========================
+             ANALYTICS PAGE
+        ========================== -->
+
+        <section class="page" id="insights">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    [ 05 / REQUEST INTELLIGENCE ]
+                </span>
+
+                <h1>Every request counts.</h1>
+
+                <p>
+                    Monitor routing performance and request
+                    activity stored in the PostgreSQL database.
+                </p>
+
+            </div>
+
+            <div class="analytics-metrics">
+
+                <div class="analytics-metric">
+
+                    <span class="technical-label">
+                        TOTAL REQUESTS
+                    </span>
+
+                    <strong id="total-requests">0</strong>
+
+                </div>
+
+                <div class="analytics-metric">
+
+                    <span class="technical-label">
+                        SUCCESSFUL
+                    </span>
+
+                    <strong id="successful-requests">0</strong>
+
+                </div>
+
+                <div class="analytics-metric">
+
+                    <span class="technical-label">
+                        AVG. LATENCY
+                    </span>
+
+                    <strong id="average-latency">—</strong>
+
+                </div>
+
+                <div class="analytics-metric">
+
+                    <span class="technical-label">
+                        FALLBACKS
+                    </span>
+
+                    <strong id="total-fallbacks">0</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <h3>Provider distribution</h3>
+                    </div>
+
+                    <div class="chart-row">
+
+                        <span>Gemini</span>
+
+                        <div class="chart-track">
+                            <div id="bar-gemini"
+                                 class="chart-fill"></div>
+                        </div>
+
+                        <strong id="count-gemini">0</strong>
+
+                    </div>
+
+                    <div class="chart-row">
+
+                        <span>Groq</span>
+
+                        <div class="chart-track">
+                            <div id="bar-groq"
+                                 class="chart-fill"></div>
+                        </div>
+
+                        <strong id="count-groq">0</strong>
+
+                    </div>
+
+                    <div class="chart-row">
+
+                        <span>OpenRouter</span>
+
+                        <div class="chart-track">
+                            <div id="bar-openrouter"
+                                 class="chart-fill"></div>
+                        </div>
+
+                        <strong id="count-openrouter">0</strong>
+
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <h3>Request success rate</h3>
+                    </div>
+
+                    <div class="success-chart">
+
+                        <div class="success-ring"
+                             id="success-ring">
+
+                            <strong id="success-rate">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <p class="muted">
+                            Successful requests / Total requests
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- Request history -->
+
+            <article class="panel history-panel">
+
+                <div class="panel-heading">
+
+                    <h3>Request history</h3>
+
+                    <span class="technical-label">
+                        PERSISTENT LOGS
+                    </span>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Request</th>
+                                <th>Provider</th>
+                                <th>Latency</th>
+                                <th>Fallback</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="request-history">
+
+                            <tr>
+                                <td colspan="5">
+                                    No requests recorded yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div>
+            <strong>RouteLLM Atlas</strong>
+            <span> / Intelligent AI infrastructure</span>
+        </div>
+
+        <div class="footer-links">
+
+            <a href="/docs"
+               target="_blank"
+               rel="noopener noreferrer">
+                API Reference ↗
+            </a>
+
+            <span>Local development</span>
+
+        </div>
+
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
